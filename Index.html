@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Costa Rica Trip 2026</title>
+<link rel="manifest" href="manifest.json">
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+<style>
+body {
+  font-family: -apple-system;
+  background: #f4f7f9;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+}
+.day {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.today {
+  border: 2px solid green;
+}
+button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌴 Costa Rica 2026</h1>
+
+<div id="trip"></div>
+
+<script>
+const trip = [
+{date:"2026-08-02", location:"San José", hotel:"Awa San Jose"},
+{date:"2026-08-03", location:"Puerto Viejo", hotel:"La Bonita"},
+{date:"2026-08-06", location:"La Fortuna", hotel:"Hotel Boutique Casc del Rio"},
+{date:"2026-08-10", location:"Monteverde", hotel:"Amalu Luxury View Cabins"},
+{date:"2026-08-12", location:"Santa Teresa", hotel:"Ohnana Villas"},
+{date:"2026-08-17", location:"Uvita", hotel:"Yuli Hotel"},
+{date:"2026-08-20", location:"San José", hotel:"Wyndham San Jose Herradura"}
+];
+
+const container = document.getElementById("trip");
+const today = new Date().toISOString().split("T")[0];
+
+trip.forEach(day => {
+  const div = document.createElement("div");
+  div.className = "day";
+  if(day.date === today) div.classList.add("today");
+
+  div.innerHTML = `
+    <h2>${day.location}</h2>
+    <p><strong>Datum:</strong> ${day.date}</p>
+    <p><strong>Hotel:</strong> ${day.hotel}</p>
+    <button onclick="openRoute('${day.location}')">
+      Route in Google Maps
+    </button>
+  `;
+
+  container.appendChild(div);
+});
+
+function openRoute(destination){
+  const url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination + ", Costa Rica")}`;
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
